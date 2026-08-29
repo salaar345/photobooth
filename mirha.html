@@ -1,0 +1,4391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A perfect day</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    min-height: 100vh;
+
+    background: #f4eee7;
+
+    color: #302c29;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    overflow-x: hidden;
+
+    transition:
+        background .5s ease,
+        color .5s ease;
+}
+
+
+/* =====================================================
+   FILM GRAIN
+===================================================== */
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 99990;
+
+    opacity: .08;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+
+    animation:
+        grain .2s steps(2) infinite;
+}
+
+@keyframes grain {
+
+    0% {
+        transform: translate(0,0);
+    }
+
+    25% {
+        transform: translate(2%,-1%);
+    }
+
+    50% {
+        transform: translate(-1%,2%);
+    }
+
+    75% {
+        transform: translate(1%,1%);
+    }
+
+    100% {
+        transform: translate(0,0);
+    }
+}
+
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+body.dark {
+
+    background: #191715;
+
+    color: #f4eee7;
+}
+
+body.dark .camera-box {
+
+    background: #282421;
+}
+
+body.dark .feature-card {
+
+    background: #282421;
+
+    border-color: #403a36;
+}
+
+body.dark .filter,
+body.dark .design,
+body.dark .message-input {
+
+    background: #282421;
+
+    color: #f4eee7;
+
+    border-color: #4b4540;
+}
+
+body.dark .secondary-button,
+body.dark .download {
+
+    color: #f4eee7;
+
+    border-color: #f4eee7;
+}
+
+body.dark .spotify-button,
+body.dark .theme-button {
+
+    color: #f4eee7;
+
+    border-color: #f4eee7;
+}
+
+body.dark .spotify-button:hover,
+body.dark .theme-button:hover,
+body.dark .download:hover,
+body.dark .secondary-button:hover {
+
+    background: #f4eee7;
+
+    color: #302c29;
+}
+
+body.dark .memory-card {
+
+    background: #282421;
+}
+
+
+/* =====================================================
+   OPENING SCREEN
+===================================================== */
+
+.intro {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #f4eee7;
+
+    z-index: 100000;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.intro.hide {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+.intro-content {
+
+    padding: 30px;
+
+    animation:
+        introRise 1.2s ease;
+}
+
+@keyframes introRise {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+}
+
+.intro-small {
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    opacity: .55;
+
+    margin-bottom: 20px;
+}
+
+.intro h1 {
+
+    font-family: Georgia, serif;
+
+    font-size:
+        clamp(
+            55px,
+            11vw,
+            105px
+        );
+
+    font-weight: normal;
+
+    line-height: .95;
+}
+
+.intro p {
+
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    margin-top: 25px;
+
+    opacity: .65;
+
+    font-size: 15px;
+}
+
+.enter-button {
+
+    margin-top: 32px;
+
+    border: none;
+
+    background: #302c29;
+
+    color: white;
+
+    padding:
+        14px 28px;
+
+    border-radius: 40px;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    letter-spacing: .5px;
+
+    transition: .3s;
+}
+
+.enter-button:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(0,0,0,.15);
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+header {
+
+    width: 100%;
+
+    padding:
+        25px 7%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    position: relative;
+
+    z-index: 100;
+}
+
+.logo {
+
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+
+    letter-spacing: 1px;
+}
+
+.nav {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+.nav a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+    opacity: .65;
+
+    transition: .2s;
+}
+
+.nav a:hover {
+
+    opacity: 1;
+}
+
+.header-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+.spotify-button,
+.theme-button {
+
+    text-decoration: none;
+
+    color: #302c29;
+
+    border:
+        1px solid
+        #302c29;
+
+    background: transparent;
+
+    padding:
+        9px 14px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+.spotify-button:hover,
+.theme-button:hover {
+
+    background: #302c29;
+
+    color: white;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+
+    text-align: center;
+
+    padding:
+        65px 20px 55px;
+
+    position: relative;
+}
+
+.hero h1 {
+
+    font-family: Georgia, serif;
+
+    font-weight: normal;
+
+    font-size:
+        clamp(
+            52px,
+            9vw,
+            100px
+        );
+
+    line-height: .95;
+}
+
+.hero p {
+
+    margin-top: 20px;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    opacity: .55;
+}
+
+
+/* =====================================================
+   FLOATING POLAROIDS
+===================================================== */
+
+.floating-polaroid {
+
+    position: absolute;
+
+    width: 115px;
+
+    background: white;
+
+    padding: 8px 8px 25px;
+
+    box-shadow:
+        0 12px 30px
+        rgba(0,0,0,.12);
+
+    font-family: Georgia, serif;
+
+    font-size: 9px;
+
+    text-align: center;
+
+    animation:
+        floatPolaroid
+        5s
+        ease-in-out
+        infinite;
+}
+
+.floating-polaroid.one {
+
+    left: 7%;
+
+    top: 35px;
+
+    transform:
+        rotate(-8deg);
+}
+
+.floating-polaroid.two {
+
+    right: 7%;
+
+    top: 65px;
+
+    transform:
+        rotate(7deg);
+
+    animation-delay: 1.3s;
+}
+
+.polaroid-photo {
+
+    height: 80px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d9cfc5,
+            #eee7df
+        );
+
+    margin-bottom: 8px;
+}
+
+@keyframes floatPolaroid {
+
+    0%,
+    100% {
+
+        margin-top: 0;
+
+    }
+
+    50% {
+
+        margin-top: -12px;
+
+    }
+}
+
+
+/* =====================================================
+   PHOTOBOOTH
+===================================================== */
+
+.photobooth {
+
+    width:
+        min(
+            1050px,
+            92%
+        );
+
+    margin:
+        20px auto 90px;
+
+    display: grid;
+
+    grid-template-columns:
+        1.15fr .85fr;
+
+    gap: 40px;
+
+    align-items: start;
+}
+
+
+/* =====================================================
+   CAMERA
+===================================================== */
+
+.camera-box {
+
+    background: #e8ded3;
+
+    padding: 20px;
+
+    border-radius: 23px;
+
+    transition: .5s;
+}
+
+.camera-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 10px;
+
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+}
+
+.rec {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    opacity: .75;
+}
+
+.rec-dot {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #a84646;
+
+    animation:
+        blink 1s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    45% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: .25;
+    }
+}
+
+.camera-container {
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    background: #211f1d;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+video {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transform: scaleX(-1);
+
+    transition:
+        filter .3s ease;
+}
+
+
+/* =====================================================
+   FLASH
+===================================================== */
+
+.flash {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: white;
+
+    z-index: 99999;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.flash.active {
+
+    animation:
+        cameraFlash
+        .38s
+        ease-out;
+}
+
+@keyframes cameraFlash {
+
+    0% {
+        opacity: 0;
+    }
+
+    25% {
+        opacity: .96;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   COUNTDOWN
+===================================================== */
+
+.countdown {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    color: white;
+
+    background:
+        rgba(0,0,0,.15);
+
+    z-index: 20;
+}
+
+.count-number {
+
+    font-family: Georgia, serif;
+
+    font-size: 95px;
+
+    line-height: 1;
+}
+
+.count-text {
+
+    margin-top: 5px;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+
+/* =====================================================
+   DECORATIONS
+===================================================== */
+
+.decoration {
+
+    position: fixed;
+
+    z-index: 99998;
+
+    pointer-events: none;
+
+    animation:
+        decorationPop
+        1.8s
+        ease-out
+        forwards;
+}
+
+@keyframes decorationPop {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            scale(0)
+            rotate(-30deg);
+
+    }
+
+    25% {
+
+        opacity: 1;
+
+        transform:
+            scale(1.25)
+            rotate(15deg);
+
+    }
+
+    65% {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            rotate(-10deg);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            scale(.65)
+            translateY(-120px)
+            rotate(30deg);
+
+    }
+}
+
+
+/* =====================================================
+   CONTROLS
+===================================================== */
+
+.controls {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 17px;
+}
+
+.main-button {
+
+    border: none;
+
+    background: #302c29;
+
+    color: white;
+
+    padding:
+        13px 20px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+.main-button:hover {
+
+    transform:
+        translateY(-2px);
+
+    opacity: .88;
+}
+
+.main-button:disabled {
+
+    opacity: .4;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+.secondary-button {
+
+    border:
+        1px solid
+        #302c29;
+
+    background: transparent;
+
+    color: #302c29;
+
+    padding:
+        12px 18px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   FILTERS + DESIGNS
+===================================================== */
+
+.filter-title,
+.design-title,
+.message-title {
+
+    margin:
+        23px 0 10px;
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+
+    opacity: .6;
+}
+
+.filters,
+.designs {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+}
+
+.filter,
+.design {
+
+    border:
+        1px solid
+        rgba(
+            48,
+            44,
+            41,
+            .15
+        );
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .55
+        );
+
+    padding:
+        8px 12px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    color: #302c29;
+
+    transition: .2s;
+}
+
+.filter:hover,
+.design:hover {
+
+    transform:
+        translateY(-1px);
+}
+
+.filter.active,
+.design.active {
+
+    background: #302c29;
+
+    color: white;
+}
+
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+.message-input {
+
+    width: 100%;
+
+    border:
+        1px solid
+        rgba(
+            48,
+            44,
+            41,
+            .15
+        );
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .55
+        );
+
+    color: #302c29;
+
+    padding:
+        11px 14px;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   SURPRISE
+===================================================== */
+
+.surprise {
+
+    width: 100%;
+
+    margin-top: 12px;
+
+    border: none;
+
+    background: #302c29;
+
+    color: white;
+
+    padding: 11px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+.surprise:hover {
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* =====================================================
+   PREVIEW
+===================================================== */
+
+.preview-area {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+.preview-title {
+
+    width: 100%;
+
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+
+    margin-bottom: 17px;
+}
+
+
+/* =====================================================
+   STRIP
+===================================================== */
+
+.strip {
+
+    width: 245px;
+
+    padding:
+        11px 11px 18px;
+
+    box-shadow:
+        0 15px 40px
+        rgba(
+            0,
+            0,
+            0,
+            .15
+        );
+
+    transition: .4s;
+}
+
+.strip.design1 {
+
+    background: white;
+
+    border:
+        8px solid white;
+}
+
+.strip.design2 {
+
+    background: #ead8d8;
+
+    border:
+        8px solid #ead8d8;
+}
+
+.strip.design3 {
+
+    background: #d9e2d5;
+
+    border:
+        8px solid #d9e2d5;
+}
+
+.strip.design4 {
+
+    background: #d8d0df;
+
+    border:
+        8px solid #d8d0df;
+}
+
+.strip.design5 {
+
+    background: #e7d9c8;
+
+    border:
+        8px solid #e7d9c8;
+}
+
+.strip.design6 {
+
+    background: #292522;
+
+    border:
+        8px solid #292522;
+
+    color: white;
+}
+
+
+/* =====================================================
+   PHOTOS
+===================================================== */
+
+.photo {
+
+    width: 100%;
+
+    aspect-ratio: 1 / .86;
+
+    background: #ded8d2;
+
+    margin-bottom: 8px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+}
+
+.photo img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition:
+        transform .3s ease;
+}
+
+.photo:hover img {
+
+    transform:
+        scale(1.03);
+}
+
+
+/* =====================================================
+   STRIP TEXT
+===================================================== */
+
+.strip-title {
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+
+    margin-top: 10px;
+
+    letter-spacing: 1px;
+}
+
+.strip-message {
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+
+    font-size: 11px;
+
+    font-style: italic;
+
+    margin-top: 6px;
+
+    min-height: 13px;
+}
+
+.strip-date {
+
+    text-align: center;
+
+    font-size: 7px;
+
+    letter-spacing: 1.5px;
+
+    margin-top: 6px;
+
+    opacity: .55;
+
+    text-transform: uppercase;
+}
+
+
+/* =====================================================
+   DOWNLOAD
+===================================================== */
+
+.download-area {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 18px;
+}
+
+.download {
+
+    background: transparent;
+
+    border:
+        1px solid
+        #302c29;
+
+    color: #302c29;
+
+    padding:
+        10px 15px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.download:hover {
+
+    background: #302c29;
+
+    color: white;
+}
+
+.memory-button {
+
+    margin-top: 8px;
+
+    border: none;
+
+    background: transparent;
+
+    color: inherit;
+
+    font-family: Georgia, serif;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   SPOTIFY
+===================================================== */
+
+.music-section {
+
+    width:
+        min(
+            700px,
+            90%
+        );
+
+    margin:
+        0 auto 100px;
+
+    text-align: center;
+}
+
+.section-kicker {
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    opacity: .5;
+
+    margin-bottom: 12px;
+}
+
+.music-section h2 {
+
+    font-family: Georgia, serif;
+
+    font-weight: normal;
+
+    font-size: 38px;
+
+    margin-bottom: 10px;
+}
+
+.music-section p {
+
+    font-size: 13px;
+
+    opacity: .6;
+
+    margin-bottom: 22px;
+}
+
+.spotify-player {
+
+    width: 100%;
+
+    height: 352px;
+
+    border: 0;
+
+    border-radius: 14px;
+}
+
+
+/* =====================================================
+   HOW IT WORKS
+===================================================== */
+
+.how {
+
+    width:
+        min(
+            900px,
+            90%
+        );
+
+    margin:
+        0 auto 100px;
+
+    text-align: center;
+}
+
+.how h2 {
+
+    font-family: Georgia, serif;
+
+    font-weight: normal;
+
+    font-size: 38px;
+
+    margin-bottom: 35px;
+}
+
+.features {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            1fr
+        );
+
+    gap: 15px;
+}
+
+.feature-card {
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .42
+        );
+
+    border:
+        1px solid
+        rgba(
+            48,
+            44,
+            41,
+            .08
+        );
+
+    padding: 28px 20px;
+
+    border-radius: 18px;
+
+    transition: .3s;
+}
+
+.feature-card:hover {
+
+    transform:
+        translateY(-5px);
+}
+
+.feature-number {
+
+    font-family: Georgia, serif;
+
+    font-size: 30px;
+
+    opacity: .3;
+
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+
+    font-family: Georgia, serif;
+
+    font-size: 18px;
+
+    font-weight: normal;
+
+    margin-bottom: 8px;
+}
+
+.feature-card p {
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+    opacity: .6;
+}
+
+
+/* =====================================================
+   MEMORY WALL
+===================================================== */
+
+.memory-wall {
+
+    width:
+        min(
+            1000px,
+            90%
+        );
+
+    margin:
+        0 auto 100px;
+
+    text-align: center;
+}
+
+.memory-wall h2 {
+
+    font-family: Georgia, serif;
+
+    font-weight: normal;
+
+    font-size: 42px;
+
+    margin-bottom: 8px;
+}
+
+.memory-wall-sub {
+
+    font-size: 12px;
+
+    opacity: .55;
+
+    margin-bottom: 30px;
+}
+
+.memory-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(
+                170px,
+                1fr
+            )
+        );
+
+    gap: 25px;
+}
+
+.memory-card {
+
+    background: white;
+
+    padding:
+        10px 10px 20px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(
+            0,
+            0,
+            0,
+            .1
+        );
+
+    transition: .3s;
+}
+
+.memory-card:nth-child(odd) {
+
+    transform:
+        rotate(-2deg);
+}
+
+.memory-card:nth-child(even) {
+
+    transform:
+        rotate(2deg);
+}
+
+.memory-card:hover {
+
+    transform:
+        rotate(0)
+        translateY(-5px);
+}
+
+.memory-card img {
+
+    width: 100%;
+
+    display: block;
+
+    margin-bottom: 12px;
+}
+
+.memory-card p {
+
+    font-family: Georgia, serif;
+
+    font-size: 11px;
+
+    font-style: italic;
+}
+
+.empty-memory {
+
+    padding: 40px;
+
+    border:
+        1px dashed
+        rgba(
+            48,
+            44,
+            41,
+            .2
+        );
+
+    border-radius: 15px;
+
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    opacity: .5;
+}
+
+
+/* =====================================================
+   ABOUT
+===================================================== */
+
+.about {
+
+    width:
+        min(
+            700px,
+            90%
+        );
+
+    margin:
+        0 auto 90px;
+
+    text-align: center;
+}
+
+.about h2 {
+
+    font-family: Georgia, serif;
+
+    font-size: 38px;
+
+    font-weight: normal;
+}
+
+.about p {
+
+    margin-top: 17px;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    opacity: .62;
+}
+
+
+/* =====================================================
+   MEMORY SAVED POPUP
+===================================================== */
+
+.saved-popup {
+
+    position: fixed;
+
+    left: 50%;
+
+    bottom: 35px;
+
+    transform:
+        translate(
+            -50%,
+            30px
+        );
+
+    background: #302c29;
+
+    color: white;
+
+    padding:
+        15px 23px;
+
+    border-radius: 40px;
+
+    z-index: 999999;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    text-align: center;
+
+    transition:
+        opacity .4s ease,
+        transform .4s ease;
+}
+
+.saved-popup.show {
+
+    opacity: 1;
+
+    transform:
+        translate(
+            -50%,
+            0
+        );
+}
+
+.saved-popup strong {
+
+    display: block;
+
+    font-family: Georgia, serif;
+
+    font-weight: normal;
+
+    font-size: 14px;
+}
+
+.saved-popup span {
+
+    font-size: 9px;
+
+    opacity: .65;
+}
+
+
+/* =====================================================
+   PHOTO MODAL
+===================================================== */
+
+.photo-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(
+            0,
+            0,
+            0,
+            .9
+        );
+
+    z-index: 100001;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 25px;
+}
+
+.photo-modal.active {
+
+    display: flex;
+}
+
+.photo-modal img {
+
+    max-width: 95vw;
+
+    max-height: 90vh;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+}
+
+.close-modal {
+
+    position: absolute;
+
+    top: 20px;
+
+    right: 25px;
+
+    color: white;
+
+    font-size: 35px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+
+    text-align: center;
+
+    padding:
+        35px 20px;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    opacity: .5;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .nav {
+
+        display: none;
+    }
+
+    .floating-polaroid {
+
+        display: none;
+    }
+
+    .photobooth {
+
+        grid-template-columns: 1fr;
+
+        width: 90%;
+    }
+
+    .features {
+
+        grid-template-columns: 1fr;
+    }
+
+    .music-section h2,
+    .how h2,
+    .memory-wall h2,
+    .about h2 {
+
+        font-size: 30px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    header {
+
+        padding:
+            20px 5%;
+    }
+
+    .logo {
+
+        font-size: 20px;
+    }
+
+    .header-right {
+
+        gap: 4px;
+    }
+
+    .theme-button {
+
+        padding:
+            8px 11px;
+    }
+
+    .hero {
+
+        padding:
+            45px 20px;
+    }
+
+    .hero h1 {
+
+        font-size: 55px;
+    }
+
+    .camera-box {
+
+        padding: 13px;
+    }
+
+    .strip {
+
+        width: 230px;
+    }
+
+}
+
+canvas {
+
+    display: none;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     INTRO
+===================================================== -->
+
+<div
+    class="intro"
+    id="intro">
+
+    <div class="intro-content">
+
+        <div class="intro-small">
+
+            welcome to
+
+        </div>
+
+
+        <h1>
+
+            a perfect day
+
+        </h1>
+
+
+        <p>
+
+            a little place for
+            your favorite memories ♡
+
+        </p>
+
+
+        <button
+            class="enter-button"
+            onclick="enterSite()">
+
+            enter the photobooth
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     FLASH
+===================================================== -->
+
+<div
+    class="flash"
+    id="flash">
+</div>
+
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+    <div class="logo">
+
+        a perfect day
+
+    </div>
+
+
+    <nav class="nav">
+
+        <a href="#booth">
+
+            booth
+
+        </a>
+
+        <a href="#playlist">
+
+            playlist
+
+        </a>
+
+        <a href="#memories">
+
+            memories
+
+        </a>
+
+        <a href="#about">
+
+            about
+
+        </a>
+
+    </nav>
+
+
+    <div class="header-right">
+
+
+        <a
+
+            class="spotify-button"
+
+            href="https://open.spotify.com/playlist/6RdNjdyPAZvJnRELZbhEgi"
+
+            target="_blank">
+
+            ♫ playlist
+
+        </a>
+
+
+        <button
+
+            class="theme-button"
+
+            onclick="toggleDarkMode()">
+
+            ☾
+
+        </button>
+
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+
+    <div
+        class="floating-polaroid one">
+
+        <div
+            class="polaroid-photo">
+
+        </div>
+
+        smile ♡
+
+    </div>
+
+
+    <div
+        class="floating-polaroid two">
+
+        <div
+            class="polaroid-photo">
+
+        </div>
+
+        keep this moment
+
+    </div>
+
+
+    <h1>
+
+        a perfect day
+
+    </h1>
+
+
+    <p>
+
+        take a picture · keep the memory
+
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+     PHOTOBOOTH
+===================================================== -->
+
+<section
+    class="photobooth"
+    id="booth">
+
+
+    <!-- CAMERA -->
+
+    <div class="camera-box">
+
+
+        <div class="camera-top">
+
+
+            <div>
+
+                photo booth
+
+            </div>
+
+
+            <div class="rec">
+
+                <span
+                    class="rec-dot">
+                </span>
+
+                REC
+
+            </div>
+
+        </div>
+
+
+        <div class="camera-container">
+
+
+            <video
+
+                id="video"
+
+                autoplay
+
+                playsinline>
+
+            </video>
+
+
+            <div
+                class="countdown"
+                id="countdown">
+
+
+                <div
+                    class="count-number"
+                    id="countNumber">
+
+                    3
+
+                </div>
+
+
+                <div
+                    class="count-text"
+                    id="countText">
+
+                    get ready ♡
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- CONTROLS -->
+
+        <div class="controls">
+
+
+            <button
+
+                class="main-button"
+
+                id="startCamera"
+
+                onclick="startCamera()">
+
+                open camera
+
+            </button>
+
+
+            <button
+
+                class="main-button"
+
+                id="takePhotos"
+
+                onclick="takePhotos()"
+
+                disabled>
+
+                take 4 photos
+
+            </button>
+
+
+            <button
+
+                class="secondary-button"
+
+                id="retakeButton"
+
+                onclick="takePhotos()"
+
+                style="display:none;">
+
+                ↻ retake
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- FILTERS -->
+
+        <div class="filter-title">
+
+            choose a mood
+
+        </div>
+
+
+        <div class="filters">
+
+
+            <button
+                class="filter active"
+                onclick="setFilter('original',this)">
+
+                original
+
+            </button>
+
+
+            <button
+                class="filter"
+                onclick="setFilter('soft',this)">
+
+                soft
+
+            </button>
+
+
+            <button
+                class="filter"
+                onclick="setFilter('warm',this)">
+
+                warm
+
+            </button>
+
+
+            <button
+                class="filter"
+                onclick="setFilter('cool',this)">
+
+                cool
+
+            </button>
+
+
+            <button
+                class="filter"
+                onclick="setFilter('vintage',this)">
+
+                vintage
+
+            </button>
+
+
+            <button
+                class="filter"
+                onclick="setFilter('mono',this)">
+
+                black & white
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- DESIGNS -->
+
+        <div class="design-title">
+
+            choose your strip
+
+        </div>
+
+
+        <div class="designs">
+
+
+            <button
+                class="design active"
+                onclick="setDesign('design1',this)">
+
+                classic
+
+            </button>
+
+
+            <button
+                class="design"
+                onclick="setDesign('design2',this)">
+
+                blush
+
+            </button>
+
+
+            <button
+                class="design"
+                onclick="setDesign('design3',this)">
+
+                sage
+
+            </button>
+
+
+            <button
+                class="design"
+                onclick="setDesign('design4',this)">
+
+                lavender
+
+            </button>
+
+
+            <button
+                class="design"
+                onclick="setDesign('design5',this)">
+
+                cream
+
+            </button>
+
+
+            <button
+                class="design"
+                onclick="setDesign('design6',this)">
+
+                midnight
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- MESSAGE -->
+
+        <div class="message-title">
+
+            write a little memory
+
+        </div>
+
+
+        <input
+
+            class="message-input"
+
+            id="messageInput"
+
+            maxlength="35"
+
+            placeholder="e.g. core memory ♡"
+
+            oninput="updateMessage()">
+
+
+        <button
+
+            class="surprise"
+
+            onclick="surpriseMe()">
+
+            ✦ surprise me
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- PREVIEW -->
+
+    <div class="preview-area">
+
+
+        <div class="preview-title">
+
+            your little memory
+
+        </div>
+
+
+        <div
+
+            class="strip design1"
+
+            id="photoStrip">
+
+
+            <div
+                class="photo"
+                onclick="openPhoto(1)">
+
+                <img
+                    id="photo1">
+
+            </div>
+
+
+            <div
+                class="photo"
+                onclick="openPhoto(2)">
+
+                <img
+                    id="photo2">
+
+            </div>
+
+
+            <div
+                class="photo"
+                onclick="openPhoto(3)">
+
+                <img
+                    id="photo3">
+
+            </div>
+
+
+            <div
+                class="photo"
+                onclick="openPhoto(4)">
+
+                <img
+                    id="photo4">
+
+            </div>
+
+
+            <div
+                class="strip-title">
+
+                a perfect day
+
+            </div>
+
+
+            <div
+                class="strip-message"
+                id="stripMessage">
+
+            </div>
+
+
+            <div
+                class="strip-date"
+                id="date">
+
+            </div>
+
+
+        </div>
+
+
+        <div class="download-area">
+
+
+            <button
+                class="download"
+                onclick="downloadStrip()">
+
+                ♡ save
+
+            </button>
+
+
+            <button
+                class="download"
+                onclick="printStrip()">
+
+                ⎙ print
+
+            </button>
+
+
+        </div>
+
+
+        <button
+
+            class="memory-button"
+
+            onclick="addToMemoryWall()">
+
+            ♡ add to memory wall
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PLAYLIST
+===================================================== -->
+
+<section
+    class="music-section"
+    id="playlist">
+
+
+    <div class="section-kicker">
+
+        ♫ soundtrack
+
+    </div>
+
+
+    <h2>
+
+        the soundtrack of the day
+
+    </h2>
+
+
+    <p>
+
+        choose the song that becomes
+        part of the memory
+
+    </p>
+
+
+    <iframe
+
+        class="spotify-player"
+
+        src="https://open.spotify.com/embed/playlist/6RdNjdyPAZvJnRELZbhEgi?utm_source=generator"
+
+        allowfullscreen=""
+
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+
+        loading="lazy">
+
+    </iframe>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section class="how">
+
+
+    <div class="section-kicker">
+
+        how it works
+
+    </div>
+
+
+    <h2>
+
+        three little steps
+
+    </h2>
+
+
+    <div class="features">
+
+
+        <div class="feature-card">
+
+
+            <div class="feature-number">
+
+                01
+
+            </div>
+
+
+            <h3>
+
+                pose
+
+            </h3>
+
+
+            <p>
+
+                Get comfortable,
+                choose your mood
+                and get ready for
+                the camera.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="feature-card">
+
+
+            <div class="feature-number">
+
+                02
+
+            </div>
+
+
+            <h3>
+
+                click
+
+            </h3>
+
+
+            <p>
+
+                Four little pictures,
+                four little moments
+                and probably a lot
+                of laughing.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="feature-card">
+
+
+            <div class="feature-number">
+
+                03
+
+            </div>
+
+
+            <h3>
+
+                keep
+
+            </h3>
+
+
+            <p>
+
+                Save your strip,
+                print it or add it
+                to the little memory
+                wall.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MEMORY WALL
+===================================================== -->
+
+<section
+    class="memory-wall"
+    id="memories">
+
+
+    <div class="section-kicker">
+
+        our little memories
+
+    </div>
+
+
+    <h2>
+
+        memory wall
+
+    </h2>
+
+
+    <p class="memory-wall-sub">
+
+        every picture becomes a little piece of the day ♡
+
+    </p>
+
+
+    <div
+        class="memory-grid"
+        id="memoryGrid">
+
+
+        <div
+            class="empty-memory"
+            id="emptyMemory">
+
+            Your memories will appear here ♡
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section
+    class="about"
+    id="about">
+
+
+    <div class="section-kicker">
+
+        a little note
+
+    </div>
+
+
+    <h2>
+
+        some days deserve
+        to be remembered.
+
+    </h2>
+
+
+    <p>
+
+        A tiny photobooth for the
+        ordinary moments that somehow
+        become your favorite memories.
+
+        Take four pictures, choose your
+        mood and keep a little piece
+        of the day.
+
+        <br><br>
+
+        Make it a perfect day. ♡
+
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    a perfect day · made with memories
+
+</footer>
+
+
+
+<!-- =====================================================
+     SAVED POPUP
+===================================================== -->
+
+<div
+    class="saved-popup"
+    id="savedPopup">
+
+
+    <strong>
+
+        ♡ memory saved
+
+    </strong>
+
+
+    <span>
+
+        this little moment is yours now
+
+    </span>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     PHOTO MODAL
+===================================================== -->
+
+<div
+
+    class="photo-modal"
+
+    id="photoModal"
+
+    onclick="closePhoto()">
+
+
+    <span
+        class="close-modal">
+
+        ×
+
+    </span>
+
+
+    <img
+        id="largePhoto">
+
+</div>
+
+
+
+<canvas
+    id="canvas">
+</canvas>
+
+
+
+<script>
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let stream = null;
+
+let photos = [];
+
+let currentFilter = "original";
+
+let currentDesign = "design1";
+
+
+const video =
+    document.getElementById("video");
+
+const countdown =
+    document.getElementById("countdown");
+
+const countNumber =
+    document.getElementById("countNumber");
+
+const countText =
+    document.getElementById("countText");
+
+const canvas =
+    document.getElementById("canvas");
+
+const flash =
+    document.getElementById("flash");
+
+const photoStrip =
+    document.getElementById("photoStrip");
+
+
+/* =====================================================
+   INTRO
+===================================================== */
+
+function enterSite() {
+
+    document
+        .getElementById("intro")
+        .classList
+        .add("hide");
+
+}
+
+
+/* =====================================================
+   FILTERS
+===================================================== */
+
+const filterSettings = {
+
+    original:
+        "none",
+
+    soft:
+        "brightness(1.08) contrast(.92) saturate(.9)",
+
+    warm:
+        "sepia(.18) saturate(1.15) contrast(.95)",
+
+    cool:
+        "saturate(.85) hue-rotate(12deg) brightness(1.02)",
+
+    vintage:
+        "sepia(.35) contrast(.9) saturate(.8)",
+
+    mono:
+        "grayscale(1) contrast(1.05)"
+
+};
+
+
+/* =====================================================
+   DECORATIONS
+===================================================== */
+
+const decorations = [
+
+    "🌸",
+    "🌷",
+    "🌼",
+    "🌻",
+    "🌺",
+    "💐",
+    "🪻",
+    "🌹",
+    "🦋",
+    "✨",
+    "💗",
+    "⭐",
+    "♡"
+
+];
+
+
+function popDecoration() {
+
+    const decoration =
+        document.createElement("div");
+
+    decoration.className =
+        "decoration";
+
+    decoration.textContent =
+        decorations[
+            Math.floor(
+                Math.random() *
+                decorations.length
+            )
+        ];
+
+    decoration.style.left =
+        Math.random() * 88 +
+        5 +
+        "vw";
+
+    decoration.style.top =
+        Math.random() * 72 +
+        10 +
+        "vh";
+
+    decoration.style.fontSize =
+        22 +
+        Math.random() * 28 +
+        "px";
+
+    document.body.appendChild(
+        decoration
+    );
+
+    setTimeout(
+        function() {
+
+            decoration.remove();
+
+        },
+        1800
+    );
+
+}
+
+
+function decorationBurst() {
+
+    for (
+        let i = 0;
+        i < 12;
+        i++
+    ) {
+
+        setTimeout(
+            function() {
+
+                popDecoration();
+
+            },
+            i * 75
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   CAMERA FLASH
+===================================================== */
+
+function cameraFlash() {
+
+    flash.classList.remove(
+        "active"
+    );
+
+    void flash.offsetWidth;
+
+    flash.classList.add(
+        "active"
+    );
+
+}
+
+
+/* =====================================================
+   CAMERA
+===================================================== */
+
+function startCamera() {
+
+    if (
+        !navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia
+    ) {
+
+        alert(
+            "Please open this website in Chrome to use the camera."
+        );
+
+        return;
+
+    }
+
+
+    navigator.mediaDevices
+        .getUserMedia({
+
+            video: {
+
+                facingMode: "user",
+
+                width: {
+                    ideal: 1280
+                },
+
+                height: {
+                    ideal: 960
+                }
+
+            },
+
+            audio: false
+
+        })
+
+        .then(
+            function(mediaStream) {
+
+                stream =
+                    mediaStream;
+
+                video.srcObject =
+                    stream;
+
+                document.getElementById(
+                    "takePhotos"
+                ).disabled =
+                    false;
+
+                document.getElementById(
+                    "startCamera"
+                ).textContent =
+                    "camera ready";
+
+            }
+        )
+
+        .catch(
+            function() {
+
+                alert(
+                    "Please allow camera access and try again."
+                );
+
+            }
+        );
+
+}
+
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+function setFilter(
+    filter,
+    button
+) {
+
+    currentFilter =
+        filter;
+
+    video.style.filter =
+        filterSettings[
+            filter
+        ];
+
+    document
+        .querySelectorAll(".filter")
+        .forEach(
+            function(item) {
+
+                item.classList
+                    .remove("active");
+
+            }
+        );
+
+    button.classList.add(
+        "active"
+    );
+
+}
+
+
+/* =====================================================
+   DESIGN
+===================================================== */
+
+function setDesign(
+    design,
+    button
+) {
+
+    currentDesign =
+        design;
+
+    photoStrip.className =
+        "strip " +
+        design;
+
+    document
+        .querySelectorAll(".design")
+        .forEach(
+            function(item) {
+
+                item.classList
+                    .remove("active");
+
+            }
+        );
+
+    button.classList.add(
+        "active"
+    );
+
+}
+
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+function updateMessage() {
+
+    document.getElementById(
+        "stripMessage"
+    ).textContent =
+
+        document.getElementById(
+            "messageInput"
+        ).value;
+
+}
+
+
+/* =====================================================
+   SURPRISE ME
+===================================================== */
+
+function surpriseMe() {
+
+    const designs = [
+
+        "design1",
+        "design2",
+        "design3",
+        "design4",
+        "design5",
+        "design6"
+
+    ];
+
+    const filters = [
+
+        "original",
+        "soft",
+        "warm",
+        "cool",
+        "vintage",
+        "mono"
+
+    ];
+
+    const messages = [
+
+        "core memory ♡",
+        "just us",
+        "a perfect day",
+        "keep this one",
+        "little moments",
+        "today was nice",
+        "made a memory",
+        "this one stays"
+
+    ];
+
+
+    const randomDesign =
+        designs[
+            Math.floor(
+                Math.random() *
+                designs.length
+            )
+        ];
+
+
+    const randomFilter =
+        filters[
+            Math.floor(
+                Math.random() *
+                filters.length
+            )
+        ];
+
+
+    const randomMessage =
+        messages[
+            Math.floor(
+                Math.random() *
+                messages.length
+            )
+        ];
+
+
+    currentDesign =
+        randomDesign;
+
+    photoStrip.className =
+        "strip " +
+        randomDesign;
+
+
+    currentFilter =
+        randomFilter;
+
+    video.style.filter =
+        filterSettings[
+            randomFilter
+        ];
+
+
+    document.getElementById(
+        "messageInput"
+    ).value =
+        randomMessage;
+
+
+    document.getElementById(
+        "stripMessage"
+    ).textContent =
+        randomMessage;
+
+
+    document
+        .querySelectorAll(".design")
+        .forEach(
+            function(button) {
+
+                button.classList
+                    .remove("active");
+
+                if (
+                    button
+                        .getAttribute("onclick")
+                        .includes(
+                            randomDesign
+                        )
+                ) {
+
+                    button.classList
+                        .add("active");
+
+                }
+
+            }
+        );
+
+
+    document
+        .querySelectorAll(".filter")
+        .forEach(
+            function(button) {
+
+                button.classList
+                    .remove("active");
+
+                if (
+                    button
+                        .getAttribute("onclick")
+                        .includes(
+                            "'" +
+                            randomFilter +
+                            "'"
+                        )
+                ) {
+
+                    button.classList
+                        .add("active");
+
+                }
+
+            }
+        );
+
+
+    decorationBurst();
+
+}
+
+
+/* =====================================================
+   WAIT
+===================================================== */
+
+function wait(ms) {
+
+    return new Promise(
+        function(resolve) {
+
+            setTimeout(
+                resolve,
+                ms
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   COUNTDOWN
+===================================================== */
+
+async function countdownTimer() {
+
+    countdown.style.display =
+        "flex";
+
+
+    const numbers = [
+
+        ["3","get ready ♡"],
+        ["2","almost there"],
+        ["1","smile!"]
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < numbers.length;
+        i++
+    ) {
+
+        countNumber.textContent =
+            numbers[i][0];
+
+        countText.textContent =
+            numbers[i][1];
+
+        await wait(800);
+
+    }
+
+
+    countNumber.textContent =
+        "♡";
+
+    countText.textContent =
+        "perfect";
+
+
+    await wait(250);
+
+
+    countdown.style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   CAPTURE
+===================================================== */
+
+function capturePhoto() {
+
+    canvas.width =
+        video.videoWidth;
+
+    canvas.height =
+        video.videoHeight;
+
+
+    const ctx =
+        canvas.getContext("2d");
+
+
+    ctx.save();
+
+
+    ctx.translate(
+        canvas.width,
+        0
+    );
+
+
+    ctx.scale(
+        -1,
+        1
+    );
+
+
+    ctx.filter =
+        filterSettings[
+            currentFilter
+        ];
+
+
+    ctx.drawImage(
+        video,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    ctx.restore();
+
+
+    return canvas.toDataURL(
+        "image/jpeg",
+        .92
+    );
+
+}
+
+
+/* =====================================================
+   TAKE PHOTOS
+===================================================== */
+
+async function takePhotos() {
+
+    if (!stream) {
+
+        alert(
+            "Open the camera first."
+        );
+
+        return;
+
+    }
+
+
+    const takeButton =
+        document.getElementById(
+            "takePhotos"
+        );
+
+    const retakeButton =
+        document.getElementById(
+            "retakeButton"
+        );
+
+
+    takeButton.disabled =
+        true;
+
+    retakeButton.style.display =
+        "none";
+
+
+    photos = [];
+
+
+    for (
+        let i = 0;
+        i < 4;
+        i++
+    ) {
+
+        await countdownTimer();
+
+
+        cameraFlash();
+
+
+        decorationBurst();
+
+
+        await wait(120);
+
+
+        const photo =
+            capturePhoto();
+
+
+        photos.push(
+            photo
+        );
+
+
+        document.getElementById(
+            "photo" +
+            (i + 1)
+        ).src =
+            photo;
+
+
+        await wait(650);
+
+    }
+
+
+    takeButton.disabled =
+        false;
+
+    retakeButton.style.display =
+        "inline-block";
+
+
+    showSavedPopup(
+        "♡ photos ready",
+        "your perfect little strip is waiting"
+    );
+
+}
+
+
+/* =====================================================
+   FULLSCREEN PHOTO
+===================================================== */
+
+function openPhoto(number) {
+
+    const source =
+        document.getElementById(
+            "photo" +
+            number
+        ).src;
+
+
+    if (!source) {
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "largePhoto"
+    ).src =
+        source;
+
+
+    document.getElementById(
+        "photoModal"
+    ).classList.add(
+        "active"
+    );
+
+}
+
+
+function closePhoto() {
+
+    document.getElementById(
+        "photoModal"
+    ).classList.remove(
+        "active"
+    );
+
+}
+
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+function toggleDarkMode() {
+
+    document.body.classList.toggle(
+        "dark"
+    );
+
+}
+
+
+/* =====================================================
+   DATE
+===================================================== */
+
+function updateDate() {
+
+    document.getElementById(
+        "date"
+    ).textContent =
+
+        new Date()
+            .toLocaleString(
+                "en-US",
+                {
+
+                    month: "long",
+
+                    day: "numeric",
+
+                    year: "numeric",
+
+                    hour: "numeric",
+
+                    minute: "2-digit"
+
+                }
+            );
+
+}
+
+updateDate();
+
+
+/* =====================================================
+   POPUP
+===================================================== */
+
+function showSavedPopup(
+    title,
+    subtitle
+) {
+
+    const popup =
+        document.getElementById(
+            "savedPopup"
+        );
+
+
+    popup.querySelector(
+        "strong"
+    ).textContent =
+        title;
+
+
+    popup.querySelector(
+        "span"
+    ).textContent =
+        subtitle;
+
+
+    popup.classList.add(
+        "show"
+    );
+
+
+    setTimeout(
+        function() {
+
+            popup.classList.remove(
+                "show"
+            );
+
+        },
+        2800
+    );
+
+}
+
+
+/* =====================================================
+   DOWNLOAD STRIP
+===================================================== */
+
+function downloadStrip() {
+
+    if (
+        photos.length !== 4
+    ) {
+
+        alert(
+            "Take all four photos first!"
+        );
+
+        return;
+
+    }
+
+
+    const stripCanvas =
+        document.createElement(
+            "canvas"
+        );
+
+
+    stripCanvas.width =
+        900;
+
+    stripCanvas.height =
+        3300;
+
+
+    const ctx =
+        stripCanvas.getContext(
+            "2d"
+        );
+
+
+    let background =
+        "#ffffff";
+
+    let textColor =
+        "#302c29";
+
+
+    if (
+        currentDesign ===
+        "design2"
+    )
+        background =
+            "#ead8d8";
+
+
+    if (
+        currentDesign ===
+        "design3"
+    )
+        background =
+            "#d9e2d5";
+
+
+    if (
+        currentDesign ===
+        "design4"
+    )
+        background =
+            "#d8d0df";
+
+
+    if (
+        currentDesign ===
+        "design5"
+    )
+        background =
+            "#e7d9c8";
+
+
+    if (
+        currentDesign ===
+        "design6"
+    ) {
+
+        background =
+            "#292522";
+
+        textColor =
+            "#ffffff";
+
+    }
+
+
+    ctx.fillStyle =
+        background;
+
+    ctx.fillRect(
+        0,
+        0,
+        900,
+        3300
+    );
+
+
+    let loaded = 0;
+
+
+    photos.forEach(
+        function(src,index) {
+
+
+            const img =
+                new Image();
+
+
+            img.onload =
+                function() {
+
+
+                    const y =
+                        40 +
+                        index * 735;
+
+
+                    ctx.drawImage(
+                        img,
+                        35,
+                        y,
+                        830,
+                        680
+                    );
+
+
+                    loaded++;
+
+
+                    if (
+                        loaded === 4
+                    ) {
+
+
+                        const message =
+                            document
+                                .getElementById(
+                                    "messageInput"
+                                )
+                                .value;
+
+
+                        ctx.fillStyle =
+                            textColor;
+
+
+                        ctx.textAlign =
+                            "center";
+
+
+                        ctx.font =
+                            "italic 43px Georgia";
+
+
+                        ctx.fillText(
+                            "a perfect day",
+                            450,
+                            3070
+                        );
+
+
+                        if (
+                            message.trim()
+                        ) {
+
+                            ctx.font =
+                                "italic 24px Georgia";
+
+                            ctx.fillText(
+                                message,
+                                450,
+                                3115
+                            );
+
+                        }
+
+
+                        ctx.font =
+                            "15px Arial";
+
+
+                        ctx.fillText(
+
+                            new Date()
+                                .toLocaleString(
+                                    "en-US",
+                                    {
+                                        month:
+                                            "long",
+
+                                        day:
+                                            "numeric",
+
+                                        year:
+                                            "numeric",
+
+                                        hour:
+                                            "numeric",
+
+                                        minute:
+                                            "2-digit"
+                                    }
+                                )
+                                .toUpperCase(),
+
+                            450,
+
+                            3160
+
+                        );
+
+
+                        const link =
+                            document
+                                .createElement(
+                                    "a"
+                                );
+
+
+                        link.download =
+                            "a-perfect-day-photo-strip.jpg";
+
+
+                        link.href =
+                            stripCanvas
+                                .toDataURL(
+                                    "image/jpeg",
+                                    .95
+                                );
+
+
+                        link.click();
+
+
+                        showSavedPopup(
+                            "♡ memory saved",
+                            "your photo strip is ready"
+                        );
+
+                    }
+
+                };
+
+
+            img.src =
+                src;
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   PRINT
+===================================================== */
+
+function printStrip() {
+
+    if (
+        photos.length !== 4
+    ) {
+
+        alert(
+            "Take all four photos first!"
+        );
+
+        return;
+
+    }
+
+
+    const printWindow =
+        window.open(
+            "",
+            "_blank"
+        );
+
+
+    const stripHTML =
+        document
+            .getElementById(
+                "photoStrip"
+            )
+            .outerHTML;
+
+
+    printWindow.document.write(`
+
+        <html>
+
+        <head>
+
+        <title>
+            a perfect day
+        </title>
+
+        <style>
+
+            body {
+
+                margin:0;
+
+                padding:30px;
+
+                display:flex;
+
+                justify-content:center;
+
+                background:white;
+
+            }
+
+            .strip {
+
+                width:245px;
+
+                padding:11px;
+
+                background:white;
+
+            }
+
+            .photo {
+
+                width:100%;
+
+                aspect-ratio:1/.86;
+
+                margin-bottom:8px;
+
+                overflow:hidden;
+
+            }
+
+            .photo img {
+
+                width:100%;
+
+                height:100%;
+
+                object-fit:cover;
+
+            }
+
+            .strip-title {
+
+                text-align:center;
+
+                font-family:Georgia,serif;
+
+                margin-top:10px;
+
+            }
+
+            .strip-message {
+
+                text-align:center;
+
+                font-family:Georgia,serif;
+
+                font-style:italic;
+
+                font-size:11px;
+
+                margin-top:6px;
+
+            }
+
+            .strip-date {
+
+                text-align:center;
+
+                font-size:7px;
+
+                margin-top:6px;
+
+                letter-spacing:1px;
+
+            }
+
+        </style>
+
+        </head>
+
+        <body>
+
+            ${stripHTML}
+
+        </body>
+
+        </html>
+
+    `);
+
+
+    printWindow.document.close();
+
+
+    setTimeout(
+        function() {
+
+            printWindow.print();
+
+        },
+        500
+    );
+
+}
+
+
+/* =====================================================
+   MEMORY WALL
+===================================================== */
+
+function addToMemoryWall() {
+
+    if (
+        photos.length !== 4
+    ) {
+
+        alert(
+            "Take your four photos first!"
+        );
+
+        return;
+
+    }
+
+
+    const grid =
+        document.getElementById(
+            "memoryGrid"
+        );
+
+
+    const empty =
+        document.getElementById(
+            "emptyMemory"
+        );
+
+
+    if (empty) {
+
+        empty.remove();
+
+    }
+
+
+    const card =
+        document.createElement(
+            "div"
+        );
+
+
+    card.className =
+        "memory-card";
+
+
+    const stripCanvas =
+        document.createElement(
+            "canvas"
+        );
+
+
+    stripCanvas.width =
+        700;
+
+    stripCanvas.height =
+        2550;
+
+
+    const ctx =
+        stripCanvas.getContext(
+            "2d"
+        );
+
+
+    ctx.fillStyle =
+        currentDesign === "design6"
+            ? "#292522"
+            : "#ffffff";
+
+
+    ctx.fillRect(
+        0,
+        0,
+        700,
+        2550
+    );
+
+
+    let loaded = 0;
+
+
+    photos.forEach(
+        function(src,index) {
+
+
+            const img =
+                new Image();
+
+
+            img.onload =
+                function() {
+
+
+                    ctx.drawImage(
+                        img,
+                        25,
+                        25 +
+                        index * 560,
+                        650,
+                        520
+                    );
+
+
+                    loaded++;
+
+
+                    if (
+                        loaded === 4
+                    ) {
+
+
+                        ctx.fillStyle =
+                            currentDesign ===
+                            "design6"
+                                ? "#ffffff"
+                                : "#302c29";
+
+
+                        ctx.textAlign =
+                            "center";
+
+
+                        ctx.font =
+                            "italic 32px Georgia";
+
+
+                        ctx.fillText(
+                            "a perfect day",
+                            350,
+                            2340
+                        );
+
+
+                        const message =
+                            document
+                                .getElementById(
+                                    "messageInput"
+                                )
+                                .value;
+
+
+                        if (
+                            message.trim()
+                        ) {
+
+                            ctx.font =
+                                "italic 18px Georgia";
+
+                            ctx.fillText(
+                                message,
+                                350,
+                                2380
+                            );
+
+                        }
+
+
+                        ctx.font =
+                            "11px Arial";
+
+
+                        ctx.fillText(
+                            new Date()
+                                .toLocaleDateString(
+                                    "en-US"
+                                ),
+                            350,
+                            2420
+                        );
+
+
+                        const image =
+                            document
+                                .createElement(
+                                    "img"
+                                );
+
+
+                        image.src =
+                            stripCanvas
+                                .toDataURL(
+                                    "image/jpeg",
+                                    .92
+                                );
+
+
+                        card.appendChild(
+                            image
+                        );
+
+
+                        const text =
+                            document
+                                .createElement(
+                                    "p"
+                                );
+
+
+                        text.textContent =
+                            document
+                                .getElementById(
+                                    "messageInput"
+                                )
+                                .value ||
+                                "a little memory ♡";
+
+
+                        card.appendChild(
+                            text
+                        );
+
+
+                        grid.appendChild(
+                            card
+                        );
+
+
+                        showSavedPopup(
+                            "♡ added to memories",
+                            "your little moment is on the wall"
+                        );
+
+                    }
+
+                };
+
+
+            img.src =
+                src;
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   CLEAN CAMERA
+===================================================== */
+
+window.addEventListener(
+    "beforeunload",
+    function() {
+
+        if (stream) {
+
+            stream
+                .getTracks()
+                .forEach(
+                    function(track) {
+
+                        track.stop();
+
+                    }
+                );
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
